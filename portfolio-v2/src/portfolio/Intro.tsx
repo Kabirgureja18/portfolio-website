@@ -8,11 +8,6 @@ const greetings = [
   ['Hello', 'en'], ['नमस्ते', 'hi'], ['Bonjour', 'fr'], ['Hola', 'es'],
   ['こんにちは', 'ja'], ['안녕하세요', 'ko'], ['مرحباً', 'ar'], ['Hallo', 'de'],
   ['Ciao', 'it'], ['Привет', 'ru'], ['你好', 'zh'], ['Olá', 'pt'],
-  ['नमस्कारः', 'sa'], ['ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ', 'pa'], ['নমস্কার', 'bn'], ['வணக்கம்', 'ta'],
-  ['Γεια σου', 'el'], ['Merhaba', 'tr'], ['สวัสดี', 'th'], ['Hallo', 'nl'],
-  ['નમસ્તે', 'gu'], ['नमस्कार', 'mr'], ['שלום', 'he'], ['Hej', 'sv'],
-  ['Hei', 'fi'], ['Cześć', 'pl'], ['Xin chào', 'vi'], ['Halo', 'id'],
-  ['नमस्ते', 'ne'], ['Jambo', 'sw'],
 ] as const
 
 export function BrandMark({ className = '' }: { className?: string }) {
