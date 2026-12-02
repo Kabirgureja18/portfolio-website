@@ -1,0 +1,4 @@
+.motto-reveal{min-height:100svh;display:grid;place-items:center;background:#0d0e82;color:#fff;text-align:center;padding:5rem 6vw;box-sizing:border-box}
+.motto-reveal>div{width:100%;max-width:90rem}.motto-line{margin:0;line-height:1.02;letter-spacing:-.045em;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-wrap:balance}.motto-line-0{font-size:clamp(4rem,10vw,10rem)}.motto-line-1{font-size:clamp(2.5rem,6vw,6rem);margin-top:.45em}.motto-word{display:inline-block;white-space:nowrap}.motto-char{color:inherit}
+@media(max-width:600px){.motto-reveal{padding:4rem 5vw}.motto-line-0{font-size:clamp(3.2rem,13vw,5rem)}.motto-line-1{font-size:clamp(2.3rem,9vw,3.5rem);line-height:1.08}}
+@media(prefers-reduced-motion:reduce){.motto-reveal{min-height:auto;padding:6rem 5vw}.motto-char{color:#fff}}
