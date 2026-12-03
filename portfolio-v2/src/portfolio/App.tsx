@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -18,7 +18,6 @@ import ScrollReveal from '../components/reactbits/ScrollReveal/ScrollReveal'
 import TextType from '../components/reactbits/TextType/TextType'
 import DecryptedText from '../components/reactbits/DecryptedText/DecryptedText'
 import Shuffle from '../components/reactbits/Shuffle/Shuffle'
-import ScrambledText from '../components/reactbits/ScrambledText/ScrambledText'
 import TrueFocus from '../components/reactbits/TrueFocus/TrueFocus'
 import { Work } from './Work'
 import TextLoop from '../components/reactbits/TextLoop/TextLoop'
@@ -82,17 +81,6 @@ function ProjectsPage() {
 }
 function Home() {
  const root = useRef<HTMLDivElement>(null)
- const [desktopQuote, setDesktopQuote] = useState(() => window.matchMedia('(min-width: 761px)').matches)
- useEffect(() => {
-   const query = window.matchMedia('(min-width: 761px)')
-   const sync = () => setDesktopQuote(query.matches)
-   query.addEventListener('change', sync)
-   return () => query.removeEventListener('change', sync)
- }, [])
- useEffect(() => {
-   const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
-   return () => cancelAnimationFrame(frame)
- }, [desktopQuote])
  useEffect(() => {
    const media = gsap.matchMedia()
    media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -113,8 +101,7 @@ function Home() {
  }, [])
  return <div ref={root}><section id="top" className="new-hero"><div className="hero-heading"><p className="hero-kicker">A LITTLE BIT OF EVERYTHING.</p><h1 aria-label="Kabir Gureja"><span>KABIR</span><span>GUREJA</span></h1></div><img src="/images/hero.webp" alt="Kabir Gureja seated with his arms crossed" width={1030} height={1527} fetchPriority="high" decoding="async" /><div className="hero-bottom"><span>Student · Builder · Creator</span><a href="#about">SCROLL TO EXPLORE ↓</a></div></section>
  <section id="about" className="new-section about-new"><p className="label"><KineticTextReveal text="A LITTLE ABOUT ME" splitBy="words" /></p><h2>Don’t study me;<br/><i>you won’t graduate.</i></h2><div><p>I’m Kabir Gureja, a Class 9 student from Indore. I build <CursorCard href="/projects/terra" image="/images/interests/robotics.jpg" description="T.E.R.R.A. support hub concept">robots</CursorCard> and websites, take photos, and spend a lot of time thinking about branding and ads.</p><p className="about-flip">I enjoy both <FlippingWordSwap word1="building" word2="creating" />.</p><p className="aside" aria-label="In a zombie apocalypse, I would be most useful for being eaten first."><span aria-hidden="true">{window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'In a zombie apocalypse, I would be most useful for being eaten first.' : <TextType as="span" text="In a zombie apocalypse, I would be most useful for being eaten first." typingSpeed={20} loop={false} startOnVisible showCursor={false} />}</span></p></div></section>
- <MottoReveal />
- <blockquote className="story-quote first-quote"><ScrambledText radius={55} duration={0.5} intro={desktopQuote}>I don’t really have a single lane. I’d rather build my own road and see where it goes.</ScrambledText></blockquote>
+ <blockquote className="story-quote first-quote"><ScrollReveal baseRotation={0} enableBlur={false} baseOpacity={0.35} splitBy="words">I don’t really have a single lane. I’d rather build my own road and see where it goes.</ScrollReveal></blockquote>
  <section id="achievements" className="new-section"><p className="label">THE HIGHLIGHTS</p><h2><Shuffle text="Achievements" tag="span" triggerOnHover={true} respectReducedMotion /></h2><div className="achievement-list">{achievements.filter(([name]) => featuredAchievements.has(name)).map(([a,b])=><article key={a}><h3>{a}</h3><p>{b}{a === 'Bal Vigyan 2026' && <> · <a href="/achievements#bal-vigyan-2026">View details ↗</a></>}{a === 'Design for Bharat 2026' && <> · <a href="/certificates/design-for-bharat.png" target="_blank" rel="noreferrer">View certificate ↗</a></>}{a === 'IRIS National Fair' && <> · <a href="/certificates/iris.png" target="_blank" rel="noreferrer">View certificate ↗</a></>}</p></article>)}</div><div className="certificate-stack"><p>Certificates</p><ElasticStack items={[{id:"nvidia",image:"/certificates/thumbs/nvidia.webp",name:"NVIDIA"},{id:"w3schools",image:"/certificates/thumbs/w3schools.webp",name:"W3Schools"},{id:"urbanmonkeys",image:"/certificates/thumbs/urbanmonkeys.webp",name:"UrbanMonkeys"}]} itemSize={75} /><a className="text-link" href="/achievements">View all achievements ↗</a></div></section>
  <Journey />
  <Skills /><div className="topic-morph"><span>I like exploring</span><TextMorph words={["robotics", "design", "photography"]} /></div><div className="topic-loop" aria-label="Robotics, websites, design and photography"><TextLoop text="ROBOTICS · WEBSITES · DESIGN · PHOTOGRAPHY" shape="line" speed={35} color="#f8fae3" /></div><div className="focus-interests" aria-label="Interests: Robotics, Design, Photography"><TrueFocus sentence="Robotics Design Photography" borderColor="#3270e8" blurAmount={1} manualMode /></div>
@@ -122,7 +109,7 @@ function Home() {
  <section id="projects" className="new-section projects-new"><div className="section-heading"><p className="label"><DecryptedText text="THE THINGS I MAKE" animateOn="view" sequential speed={25} /></p><h2>Projects<span>.</span></h2><p>Some ideas make it out of my notes. These are a few of them.</p></div><CaseStudyFlipStack items={projects.filter(p => p.slug !== 'riverspark').map((p,index)=>({number:String(index+1).padStart(2,'0'),eyebrow:p.status,title:p.name,description:p.slug==='decksmith'?p.text:p.slug==='skillmark'?p.text:p.slug==='bmx-league'?'A browser-based BMX game.':p.slug==='terra'?'Robotics, regeneration and a lot of questions.':p.slug==='vibe101'?'A guide for building with AI.':'A portable turbine charger.',href:p.slug==='decksmith'||p.slug==='skillmark'?undefined:p.slug==='bmx-league'?p.link:'/projects/'+p.slug,external:p.slug==='bmx-league',tagline:p.slug==='decksmith'?'Ideas, beautifully presented.':undefined,comingSoon:p.slug==='decksmith',linkLabel:p.slug==='bmx-league'?'Play Game':undefined,image:p.slug==='decksmith'?'/images/decksmith.svg':p.slug==='bmx-league'?'/images/interests/gaming.jpg':p.slug==='terra'?'/images/interests/robotics.jpg':p.slug==='vibe101'?'/images/vibe101.png':p.slug==='riverspark'?'/images/riverspark.png':undefined,imageAlt:p.slug==='decksmith'?'Decksmith presentation concept':p.slug==='bmx-league'?'BMX League gameplay':p.slug==='vibe101'?'Vibe101 graphic: Less tutorial hell. More things you actually build.':p.slug==='riverspark'?'RiverSpark turbine charger model with an 87% progress display.':'',background:index===1?'#3270e8':'#0d0e82',foreground:'#f8fae3'}))} /><a className="text-link" href="/projects">View All Projects ↗</a></section>
  <GitHubActivity />
  <Work />
- <SiteEvolution /><Contact /><Guestbook /><footer className="portfolio-footer"><p>kabir.rrr</p><InstagramLinks label="Instagram accounts in footer" /></footer></div>
+ <SiteEvolution /><Contact /><Guestbook /><MottoReveal /><footer className="portfolio-footer"><p>kabir.rrr</p><InstagramLinks label="Instagram accounts in footer" /></footer></div>
 }
 function App() {
  const path=location.pathname.replace(/\/+$/, '') || '/'

@@ -1,4 +1,9 @@
-.motto-reveal{min-height:100svh;display:grid;place-items:center;background:#0d0e82;color:#fff;text-align:center;padding:5rem 6vw;box-sizing:border-box}
-.motto-reveal>div{width:100%;max-width:90rem}.motto-line{margin:0;line-height:1.02;letter-spacing:-.045em;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-wrap:balance}.motto-line-0{font-size:clamp(4rem,10vw,10rem)}.motto-line-1{font-size:clamp(2.5rem,6vw,6rem);margin-top:.45em}.motto-word{display:inline-block;white-space:nowrap}.motto-char{color:inherit}
-@media(max-width:600px){.motto-reveal{padding:4rem 5vw}.motto-line-0{font-size:clamp(3.2rem,13vw,5rem)}.motto-line-1{font-size:clamp(2.3rem,9vw,3.5rem);line-height:1.08}}
-@media(prefers-reduced-motion:reduce){.motto-reveal{min-height:auto;padding:6rem 5vw}.motto-char{color:#fff}}
+.motto-reveal{min-height:100svh;position:relative;isolation:isolate;display:grid;place-items:center;overflow:clip;box-sizing:border-box;padding:5rem 6vw;background:var(--palette-deep);color:#fff;text-align:center}
+.motto-glow{position:absolute;z-index:-1;inset:auto -25% -65%;height:110%;transform-origin:50% 100%;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,var(--palette-accent) 0%,color-mix(in srgb,var(--palette-accent) 55%,transparent) 28%,transparent 68%)}
+.motto-copy{width:100%;max-width:90rem}
+.motto-latin,.motto-translation{margin:0;text-wrap:balance}
+.motto-latin{font:italic 400 clamp(4.5rem,10.5vw,11rem)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.025em}
+.motto-translation{font:600 clamp(1.5rem,3.2vw,3.25rem)/1.15 'Barlow Condensed',sans-serif;letter-spacing:-.015em;margin-top:.8em}
+.first-quote .scroll-reveal{margin:0;font:inherit;color:inherit;letter-spacing:inherit}.first-quote .scroll-reveal-text{font:inherit;line-height:inherit}
+@media(max-width:600px){.motto-reveal{padding:4rem 6vw}.motto-latin{font-size:clamp(3.8rem,14vw,5.5rem);line-height:1.04}.motto-translation{font-size:clamp(1.5rem,6vw,2.2rem);margin-top:1em}}
+@media(prefers-reduced-motion:reduce){.motto-reveal{min-height:auto;padding:7rem 6vw}.motto-glow{opacity:.35}}
